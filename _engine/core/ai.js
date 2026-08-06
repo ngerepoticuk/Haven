@@ -3,7 +3,7 @@
 window.AI = (function () {
   function key() { return Store.get("apikey", ""); }
   function provider() { return (APP.ai && APP.ai.provider) || "gemini"; }
-  function model() { return (APP.ai && APP.ai.model) || "gemini-4o-mini"; }
+  function model() { return (APP.ai && APP.ai.model) || "gemini-3.6-flash"; }
 
   function buildRequest(o) {
     var body = { contents: [{ role: "user", parts: [{ text: o.prompt || "" }] }] };

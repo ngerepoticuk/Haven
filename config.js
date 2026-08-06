@@ -91,7 +91,7 @@ window.APP = {
   ],
   "ai": {
     "provider": "gemini",
-    "model": "gemini-4o-mini"
+    "model": "gemini-3.6-flash"
   },
   "spec": {
     "onboardHabits": [
