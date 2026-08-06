@@ -8,13 +8,13 @@ window.AI = (function () {
   function buildRequest(o) {
     var body = { contents: [{ role: "user", parts: [{ text: o.prompt || "" }] }] };
     if (o.system) body.systemInstruction = { parts: [{ text: o.system }] };
-    if (o.json) body.generationConfig = { responseMimeType: "application/json" };
-    if (typeof o.temp === "number") body.temperature = o.temp;
-    if (typeof o.temperature === "number") body.temperature = o.temperature;
-    if (typeof o.topP === "number") body.topP = o.topP;
-    if (typeof o.maxTokens === "number") body.maxOutputTokens = o.maxTokens;
-    if (typeof o.candidateCount === "number") body.candidateCount = o.candidateCount;
-    if (o.stop) body.stopSequences = Array.isArray(o.stop) ? o.stop : [o.stop];
+    var config = {};
+    if (o.json) config.responseMimeType = "application/json";
+    if (typeof o.topP === "number") config.topP = o.topP;
+    if (typeof o.maxTokens === "number") config.maxOutputTokens = o.maxTokens;
+    if (typeof o.candidateCount === "number") config.candidateCount = o.candidateCount;
+    if (o.stop) config.stopSequences = Array.isArray(o.stop) ? o.stop : [o.stop];
+    if (Object.keys(config).length) body.generationConfig = config;
     return body;
   }
 

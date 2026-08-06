@@ -1,6 +1,6 @@
 /* sw.js — offline cache untuk Nara (PWA). Strategi: network-first
    utk file app (biar update masuk), cache-first utk CDN font/ikon. */
-const CACHE = "planner-Haven-v4-ai";
+const CACHE = "planner-Haven-v5-ai";
 const CORE = ["./", "./index.html", "./config.js", "./_engine/core/ai.js", "./manifest.json", "./assets/logo.svg"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
